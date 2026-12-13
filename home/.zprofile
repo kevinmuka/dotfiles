@@ -17,3 +17,7 @@ if [[ -x "$go_toolchain_bin/go" ]]; then
   export PATH="$go_toolchain_bin:$PATH"
 fi
 unset go_toolchain_bin
+
+# >>> Codex installer >>>
+export PATH="/Users/kevinmuka/.local/bin:$PATH"
+# <<< Codex installer <<<

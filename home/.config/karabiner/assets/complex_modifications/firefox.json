@@ -18,7 +18,7 @@
           "conditions": [
             {
               "type": "frontmost_application_if",
-              "bundle_identifiers": ["org.mozilla.firefox"]
+              "bundle_identifiers": ["org.mozilla.firefox", "org.mozilla.local.firefox161"]
             }
           ]
         }
@@ -45,7 +45,7 @@
           "conditions": [
             {
               "type": "frontmost_application_if",
-              "bundle_identifiers": ["org.mozilla.firefox"]
+              "bundle_identifiers": ["org.mozilla.firefox", "org.mozilla.local.firefox161"]
             }
           ]
         }
@@ -71,7 +71,7 @@
           "conditions": [
             {
               "type": "frontmost_application_if",
-              "bundle_identifiers": ["org.mozilla.firefox"]
+              "bundle_identifiers": ["org.mozilla.firefox", "org.mozilla.local.firefox161"]
             }
           ]
         }

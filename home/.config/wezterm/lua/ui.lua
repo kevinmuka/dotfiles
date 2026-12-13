@@ -6,6 +6,8 @@ function M.apply(config, wezterm)
    config.show_new_tab_button_in_tab_bar = false
    -- config.use_fancy_tab_bar = false
    config.window_decorations = "RESIZE"
+   config.macos_disable_window_drag = true
+   config.macos_disable_mouse_resize = true
    config.window_close_confirmation = "NeverPrompt"
    config.status_update_interval = 250
 

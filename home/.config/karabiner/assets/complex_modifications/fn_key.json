@@ -31,7 +31,8 @@
                 "com.parallels.desktop.console",
                 "com.sublimetext.4",
                 "com.googlecode.iterm2",
-                "com.jetbrains.intellij"
+                "com.jetbrains.intellij",
+                "com.openai.codex"
               ]
             }
           ]
