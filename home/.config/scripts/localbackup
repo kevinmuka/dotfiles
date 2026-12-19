@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Run the localbackup command from the BackupKit revision pinned by dotfiles."""
+
+from pathlib import Path
+import sys
+
+
+def run() -> int:
+    invoked = Path(__file__).absolute()
+    source = invoked.resolve()
+    component = source.parents[3] / "tools/backupkit/localbackup"
+    if not (component / "bin/localbackup").is_file():
+        raise SystemExit(
+            "The BackupKit submodule is missing. From your dotfiles repository, "
+            "run: git submodule update --init -- tools/backupkit"
+        )
+
+    installed = Path.home() / ".config/scripts/localbackup"
+    launcher = installed if installed.resolve() == source else invoked
+    sys.path.insert(0, str(component))
+    from app.cli import main
+
+    return main(launcher=launcher)
+
+
+if __name__ == "__main__":
+    raise SystemExit(run())

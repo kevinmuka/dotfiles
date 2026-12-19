@@ -7,7 +7,7 @@ L'obiettivo non e' symlinkare l'intera home directory, ma avere un layout preved
 - tutto cio' che sta in `home/` replica il path relativo a `$HOME`
 - lo script `dot.sh` applica i symlink in modo conservativo
 - `~/.config` resta una directory reale, mentre vengono linkati solo i suoi figli
-- Neovim vive come submodule separato
+- Neovim e BackupKit vivono in submodule separati. macbackup è un submodule di BackupKit
 - il tema condiviso parte da `~/.config/theme` ed e' consumato da Zsh, WezTerm, Neovim e Gemini CLI
 
 ## Bootstrap E Struttura
@@ -37,6 +37,10 @@ La root del repo e' `~/.dotfiles`. Il layout principale e':
 │   └── .p10k-theme.zsh
 ├── scripts
 │   └── dot.sh
+├── tools
+│   └── backupkit
+│       ├── localbackup
+│       └── macbackup
 ├── docs
 │   ├── DEPENDENCIES.md
 │   └── MODULES.md
@@ -131,6 +135,21 @@ mkdir -p ~/.config
 ```
 
 Sposta o rimuovi `~/.config` solo dopo aver verificato dove punta e cosa contiene.
+
+### BackupKit
+
+I dotfiles fissano una revisione di [BackupKit](https://github.com/kevinmuka/backupkit)
+nel submodule `tools/backupkit`, che contiene localbackup e fissa a sua volta la
+revisione di macbackup. Inizializza il submodule ricorsivamente anche quando
+aggiorni un checkout esistente:
+
+```sh
+git submodule update --init --recursive -- tools/backupkit
+```
+
+Dopo aver applicato i symlink, i comandi e i completamenti Zsh vengono caricati
+dalla revisione fissata. Consulta [localbackup nei dotfiles](docs/localbackup/README.md)
+e [macbackup nei dotfiles](docs/macbackup/README.md) per i relativi manuali.
 
 ## Uso Quotidiano
 
@@ -270,7 +289,7 @@ Neovim e' gestito come submodule:
 home/.config/nvim
 ```
 
-La configurazione ha un README dedicato in [`home/.config/nvim/README.md`](./home/.config/nvim/README.md). Da questo repo interessa soprattutto che:
+La configurazione ha un [README dedicato](https://github.com/kevinmuka/nvim/blob/main/README.md), disponibile nel checkout in `home/.config/nvim/README.md`. Da questo repo interessa soprattutto che:
 
 - il submodule venga inizializzato con `git submodule update --init --recursive`
 - `dot.sh apply` crei `~/.config/nvim -> ~/.dotfiles/home/.config/nvim`
@@ -297,14 +316,18 @@ Le dipendenze interne a Neovim non sono duplicate qui: sono documentate nel READ
 
 La configurazione e' oggi macOS-first. Su Linux la parte portabile e' principalmente `dot.sh`, Zsh, tmux, WezTerm, tema e script generici; vanno invece portati Karabiner, AppleScript, path Homebrew, path TeX Live macOS e funzioni shell basate su comandi macOS.
 
-## Neovim Submodule
+## Submodule
 
-Il submodule e' dichiarato in [`.gitmodules`](./.gitmodules):
+I submodule sono dichiarati in [`.gitmodules`](./.gitmodules):
 
 ```ini
 [submodule "home/.config/nvim"]
 	path = home/.config/nvim
 	url = https://github.com/kevinmuka/nvim.git
+[submodule "tools/backupkit"]
+	path = tools/backupkit
+	url = https://github.com/kevinmuka/backupkit.git
+	branch = main
 ```
 
 Comandi utili:
@@ -315,6 +338,12 @@ git submodule status
 ```
 
 Quando aggiorni Neovim dentro `home/.config/nvim`, ricordati che il repo dotfiles traccia solo il puntatore del submodule. Dopo aver committato nel repo Neovim, torna in `~/.dotfiles` e committa l'aggiornamento del puntatore.
+
+Per aggiornare BackupKit, scegli un commit pubblicato della suite, scaricalo
+nel submodule e inizializza ricorsivamente le revisioni che fissa. Registra
+il nuovo puntatore di `tools/backupkit` nei dotfiles dopo aver verificato
+entrambi i comandi. Gli aggiornamenti di macbackup vengono integrati prima
+in BackupKit.
 
 ## Convenzioni Del Repo
 
