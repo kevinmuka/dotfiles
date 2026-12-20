@@ -11,7 +11,3 @@
 __pycache__/
 
 home/.config/macbackup/
-/dist/macbackup
-/dist/macbackup-*/
-
-AGENTS.md
